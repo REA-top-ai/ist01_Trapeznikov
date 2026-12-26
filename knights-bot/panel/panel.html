@@ -1,0 +1,212 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ристалище · Knights Fight</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171d;color:#eef2f3;font:15px/1.5 "Segoe UI",sans-serif;--gold:#edc681;--muted:#a1b0bb;--line:#31404b;color-scheme:dark}
+main,header{width:min(1120px,92%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:80px;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:2px;display:flex;align-items:center;gap:12px}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}nav{gap:24px}nav a{color:#c9d3dc;font-size:14px}
+.hero{background:linear-gradient(105deg,#1d2c37 35%,#263e48);margin:28px 0 20px;position:relative;overflow:hidden;padding:32px 36px;border:1px solid #425563;border-radius:16px}
+.art{position:absolute;height:106%;right:3%;top:0;pointer-events:none}
+h1,h2,p{margin:0}h1{font:normal clamp(27px,4vw,47px) Georgia,serif;letter-spacing:-.7px;margin:9px 0 18px;overflow-wrap:anywhere}
+h2{font-size:21px;font-weight:600;letter-spacing:-.4px;margin-bottom:12px}small,.tag{font-size:12px;color:var(--muted)}
+.tag{font-weight:650;letter-spacing:2px;color:var(--gold)}.pill{background:#121c23a6;border:1px solid #53656c;border-radius:24px;padding:6px 12px;font-size:13px;display:inline-block}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:20px;align-items:start}
+section{padding:24px;border:1px solid var(--line);border-radius:15px;background:#19232c;margin-bottom:20px}
+p,label{color:var(--muted);font-size:14px}label{display:block;margin:14px 0 6px}
+button,input,select{border-radius:8px;font:inherit;width:100%;padding:11px 13px;border:1px solid #435561;background:#111b23;color:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold)}button{cursor:pointer;font-weight:600;background:#273742;border-color:#465764;font-size:14px}
+button:hover{filter:brightness(1.13)}button:disabled{opacity:.52;cursor:default}
+.primary{color:#211d16;background:var(--gold);border-color:var(--gold);margin:18px 0 10px}
+.compact{width:auto;padding:6px 12px;font-size:13px}.link{background:none;border:none;color:var(--gold);padding:8px 0;text-align:left;width:auto;font-weight:500}
+.row>*{flex:1}.status{border-left:3px solid #72cdb7;padding-left:13px;margin:12px 0;overflow-wrap:anywhere}.error{border-color:#f58d78;color:#ffad98}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:210px;overflow:auto;color:#bcd3de;font:13px/1.7 Consolas,monospace}
+[hidden]{display:none!important}.record{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+#players .record{align-items:center;gap:8px;overflow-wrap:anywhere}
+#players .primary{margin:0}
+.stats{display:flex;gap:24px;margin:15px 0}.stats strong{font:28px Georgia;display:block}
+#stats{color:var(--gold)}.hint{margin-top:12px;font-size:13px}footer{color:var(--muted);padding:0 0 24px;font-size:13px}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:0}.hero{padding:24px}.art{right:-70px;opacity:.25}.hero>div{position:relative}section{padding:18px}nav a:first-child{display:none}header{height:66px}.brand{font-size:13px}}
+</style>
+<header><div class="brand"><svg width="29" height="34" viewBox="0 0 30 36"><path d="M2 5L15 1 28 5V18Q27 28 15 34Q3 28 2 18Z" fill="none" stroke="#edc681" stroke-width="2"/><path fill="#edc681" d="M15 5L17 10V19H22V21H16V27H14V21H8V19H13V10Z"/></svg>KNIGHTS FIGHT</div>
+<nav><a href="https://knights-fight.ru/leaderboard" target="_blank" rel="noopener">Рейтинг ↗</a><a href="https://knights-fight.ru/lobby" target="_blank" rel="noopener">Лобби ↗</a></nav></header>
+<main><div class="hero">
+<svg class="art" viewBox="0 0 400 220" aria-hidden="true">
+<g fill="none" stroke="#94b7bd" opacity=".23"><circle cx="230" cy="120" r="115"/><circle cx="230" cy="120" r="101"/><path d="M70 120H390M230 0V220M120 10L340 230M120 230L340 10"/></g>
+<path fill="#b48650" d="M214 50Q230 -4 296 9T355 62Q307 26 275 54L244 74Z"/><path fill="#edc681" d="M219 48Q259 -12 330 25Q276 10 246 58Z"/>
+<path fill="#101d26" d="M188 155L228 126L280 144L289 162L355 181L390 230H71L112 183Z"/>
+<path fill="#8099a4" d="M128 180L197 150L250 187L285 155L350 184L363 198L289 181L249 213L190 172L107 203Z"/>
+<path fill="#496473" d="M177 83Q190 35 239 41Q296 46 297 101L279 152L225 183L186 151Z"/>
+<path fill="#a3b8bb" d="M177 83Q190 35 239 41L223 80L214 128L225 183L186 151Z"/>
+<path fill="#16242e" d="M171 83L213 93L288 80L272 104L214 115L183 103Z"/>
+<path fill="#edc681" d="M168 78L212 86L294 74L289 83L212 98L172 88Z"/>
+<path fill="#607e8a" d="M182 109L213 119L279 103L266 156L225 183L184 151Z"/>
+<path fill="#c6d3ce" d="M182 109L213 119L225 183L184 151Z"/>
+<path d="M229 127L234 158M242 123L246 151M255 120L258 143M196 123L199 145M206 128L209 151" stroke="#21333e" stroke-width="5"/>
+</svg><div><span class="tag">ПАНЕЛЬ БОЙЦА</span><h1 id="name">Трапезников_ИСТ01</h1>
+<span class="pill" id="badge">Подключение…</span> &nbsp; <small>1 × 1 · Рейтинг и тренировки</small></div></div>
+<div class="grid"><div>
+<section><h2 id="title">Регистрация на арене</h2>
+<select hidden id="build"><option value="v3">C++ · V3</option></select><h3>C++ · V3 Специалист</h3><p id="buildHint" class="hint"></p>
+<div id="setup">
+<p id="desc">Выберите отдельный пароль для этого бойца. После регистрации бот вступит в одну открытую дуэль на сайте.</p>
+<label for="pw">Пароль бойца</label><input id="pw" autocomplete="new-password" type="password">
+<label for="repeat">Повторите пароль</label><input id="repeat" autocomplete="new-password" type="password">
+<p class="hint">Пароль сохраняется с шифрованием Windows в вашем профиле. Запишите его также в свой менеджер паролей.</p>
+<button class="primary" id="submit">Зарегистрировать и провести 1 дуэль</button>
+<button class="link" id="switch">У меня уже есть этот боец</button></div>
+<div id="ready" hidden><p>Бот останавливается после одного матча.</p>
+<label for="transport">Подключение для команд</label>
+<select id="transport">
+<option value="auto">Авто · выбрать перед боем</option>
+<option value="wifi">Дом · напрямую через Wi-Fi</option>
+<option value="vpn">Университет · через Happ VPN</option>
+<option value="windows">Windows · системный маршрут</option>
+<option value="docker">Docker · напрямую из SDK</option>
+<option value="ethernet">Ethernet · проводная сеть</option>
+</select>
+<p id="routeHint"></p>
+<button id="diagnose">Тест соединения · включить авто</button>
+<p>Тест и режим «Авто» проверяют пять вариантов без боя. При прямых проверках арена видит внешний IP сети. VPN остаётся включённым.</p>
+<p class="hint" id="network" style="white-space:pre-line;overflow-wrap:anywhere"></p>
+<p id="choice"></p><button class="primary" id="ranked">Сыграть 1 рейтинговый бой</button>
+<p>Соперника выбирает сервер. Результат влияет на рейтинг.</p>
+<label for="rival">Открытые дуэли · без рейтинга</label>
+<select id="rival"><option value="">Первый доступный</option></select>
+<button class="primary" id="fight">Вступить в выбранную дуэль</button>
+<button id="host">Создать свою открытую дуэль</button>
+<p class="hint">Ваша дуэль будет видна в лобби. Панель покажет её ID.</p>
+<button id="wait">Ждать любого до 30 минут</button><button id="cancel" hidden>Отменить поиск</button></div>
+<button id="list">Проверить открытые дуэли</button></section>
+<section><h2>Тактика и симулятор</h2><p>Глубина поиска применяется и на арене. Для V3 доступны 4–10 ходов. Вблизи соперника бот подробно считает первые два хода, дальше проверяет избранные варианты. Бюджет на решение — 120 мс и 3 200 расчётов.</p>
+<div class="row"><div><label for="depth">Глубина поиска</label><select id="depth"><option value="1">1 ход</option><option value="2" selected>2 хода</option><option value="3">3 хода</option><option value="4">До 4 ходов</option><option value="5">До 5 ходов</option><option value="6">До 6 ходов</option><option value="7">До 7 ходов</option><option value="8">До 8 ходов</option><option value="9">До 9 ходов</option><option value="10">До 10 ходов</option></select></div>
+</div><button class="primary" id="local">Запустить симуляцию</button><button id="stop" hidden>Остановить симуляцию</button>
+</section></div>
+<div><section><h2>Журнал действий</h2><div class="status" id="status" aria-live="polite"></div><p id="score"></p>
+<a target="_blank" rel="noopener" id="match" hidden></a><pre id="lines"></pre><p id="help">Здесь появятся команды и результат боя. Во время дуэли оставьте компьютер включённым.</p></section>
+<section><h2>Игроки онлайн</h2><p>«Вступить» запускает одну открытую дуэль без рейтинга.</p><div id="players">Загрузка…</div><small id="fresh"></small></section>
+<section><h2>Бои на сайте</h2><p>Результаты из этой панели</p><div id="stats" class="stats"></div>
+<h2>По соперникам</h2><p>Победы / ничьи / поражения</p><div id="rivals"></div>
+<h2>История</h2><div id="history"></div></section>
+</div></div><footer>Локальная панель · 127.0.0.1 · Для игры на сайте нужен запущенный Docker Desktop</footer></main>
+<script>
+const $=id=>document.getElementById(id)
+let login=false,pending=false,last='',canJoin=false,loadingLobby=false
+const hints={v3:'Отдельная тактика для каждого оружия и маршруты к бонусам.'}
+function describeBuild(){
+ const legacy=['v1','v2'].includes($('build').value)
+
+
+ for(const o of $('depth').options)o.disabled=legacy&&+o.value>3
+ if(legacy&&+$('depth').value>3)$('depth').value='2'
+ $('routeHint').textContent=({windows:'Маршрут выбирает Windows. Он может совпасть с Happ или Wi-Fi.',docker:'SDK отправляет команды из контейнера без передачи в Windows.',ethernet:'Только активный физический Ethernet со шлюзом.',auto:'Учитываем выполнение команд в этой сети, стабильность TLS и время подключения. Это не замер UDP.',wifi:'Команды идут напрямую. Арена видит внешний IP Wi-Fi.',vpn:'Команды идут только через happ-xray. Без него бой не начнётся.'})[$('transport').value]
+$('buildHint').textContent=hints[$('build').value]}
+for(const key of ['build','transport','depth']){
+ const field=$(key),stored=localStorage.getItem('knights.'+key)
+ if([...field.options].some(o=>o.value===stored))field.value=stored
+ field.onchange=()=>{localStorage.setItem('knights.'+key,field.value);describeBuild()}
+}
+describeBuild()
+const delivery=r=>r?.executed!=null?'Выполнено '+r.executed+' · Ожиданий '+r.waits:'Нет данных о выполнении'
+const outcomes=r=>!r?'Нет данных':r.hp>0?'Победа':r.enemy>0?'Поражение':'Ничья'
+function render(s){
+ canJoin=s.registered&&!s.busy
+ $('name').textContent=s.name
+ $('badge').textContent=s.registered?'Боец сохранён':'Требуется вход или регистрация'
+ $('setup').hidden=s.registered;$('ready').hidden=!s.registered
+ $('title').textContent=s.registered?'Выбор боя':login?'Вход на арену':'Регистрация на арене'
+ $('status').textContent=s.message;$('status').className='status'+(s.error?' error':'')
+ const diag=s.diag||{}
+ $('choice').textContent='Следующий бой · '+$('build').selectedOptions[0].textContent+' · глубина '+$('depth').selectedOptions[0].textContent
+ $('network').textContent=[diag.source?'Состояние · '+diag.source+' · пропущено обновлений '+diag.gaps+' · перезапусков потока '+diag.restarts:'',diag.search,diag.plan?'Соперник и тактика · '+diag.plan:'',...(diag.checks||[]),diag.route?'Маршрут последней проверки или боя — '+diag.route:''].filter(Boolean).join('\n')+(diag.sent?' · Передано в сокет '+diag.sent+' · SDK → Windows '+diag.delay+' мс, максимум '+diag.peak+' мс':'')
+ $('score').textContent=s.result?outcomes(s.result)+' · HP '+s.result.hp+' : '+s.result.enemy+' · Ходов '+s.result.turn+' · Отправлено '+s.result.sent+' · '+delivery(s.result):''
+ $('match').hidden=!s.link;$('match').href=s.link||'#';$('match').textContent=s.link==='/replay'?'Локальный повтор ↗':s.busy?'Смотреть на сайте ↗':'Открыть матч на сайте ↗'
+ const lines=s.lines.join('\n')
+ $("cancel").hidden=!(s.busy&&s.mode==="wait")
+ if(last!==lines){last=lines;$('lines').textContent=lines;$('lines').scrollTop=$('lines').scrollHeight}
+ $('help').hidden=!!lines
+ $('stop').hidden=true
+ for(const b of document.querySelectorAll('button,input,select'))b.disabled=(s.busy||pending)&&b.id!=='stop'&&b.id!=='cancel'
+ const h=s.history
+ $('stats').replaceChildren();$('history').replaceChildren()
+ for(const l of ['Победа','Ничья','Поражение']){
+ const d=document.createElement('div'),num=document.createElement('strong')
+ num.textContent=h.filter(v=>outcomes(v.result)===l).length;d.append(num,l);$('stats').append(d)}
+ $('rivals').replaceChildren()
+ for(const name of new Set(h.map(v=>v.opponent))){
+ const rows=h.filter(v=>v.opponent===name&&v.result)
+ const d=document.createElement('div');d.className='record'
+ d.textContent=name+' · '+['Победа','Ничья','Поражение'].map(l=>rows.filter(v=>outcomes(v.result)===l).length).join(' / ')
+ $('rivals').append(d)}
+ if(!h.length)$('history').textContent='Первый бой ещё впереди.'
+ for(const v of h){const a=document.createElement('a'),d=document.createElement('div')
+ d.className='record';a.href=v.link;a.target='_blank';a.rel='noopener';a.textContent=v.opponent+' ↗'
+ d.append(a,(v.queue==='ranked'?'Рейтинг':'Тренировка')+(v.build?' · '+v.build:'')+(v.depth?' · глубина '+v.depth:'')+' · '+outcomes(v.result)+' · '+v.date+' · '+delivery(v.result));$('history').append(d)}
+}
+async function refresh(){try{const r=await fetch('/status');render(await r.json())}catch{$('status').textContent='Связь с панелью потеряна. Запустите panel.cmd.'}}
+async function send(mode,duelId){
+ if(pending)return
+ const body={build:$('build').value,depth:+$('depth').value,pairs:1}
+
+ if(mode==='duel')body.id=duelId??$('rival').value
+ body.transport=$('transport').value
+ if(['register','login'].includes(mode)){
+ body.password=$('pw').value;body.confirm=$('repeat').value
+ if(!body.password||body.password!==body.confirm)return alert('Введите пароль дважды. Значения должны совпадать.')
+ $('pw').value=$('repeat').value=''
+ }
+ pending=true
+ try{const r=await fetch('/'+mode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ if(!r.ok)alert((await r.json()).error||'Ошибка запроса')}catch{alert('Нет связи с панелью. Проверьте состояние перед повтором.')}
+ finally{pending=false;await refresh()}
+}
+$('switch').onclick=()=>{login=!login;$('submit').textContent=login?'Войти и сохранить':'Зарегистрировать и провести 1 дуэль'
+ $('switch').textContent=login?'Зарегистрировать нового бойца':'У меня уже есть этот боец'
+ $('desc').textContent=login?'Введите пароль существующего бойца. Вход не запускает дуэль.':'После регистрации бот вступит в одну открытую дуэль на сайте.';refresh()}
+$('submit').onclick=()=>send(login?'login':'register')
+$('fight').onclick=()=>send('duel')
+$("cancel").onclick=()=>send("stop")
+for(const key of ["local","list","stop","wait"])$(key).onclick=()=>send(key)
+async function lobby(){
+ if(loadingLobby)return
+ loadingLobby=true
+ try{
+ const r=await fetch('/lobby');if(!r.ok)throw Error()
+ const data=await r.json(),select=$('rival'),prev=select.value
+ const opts=data.duels.filter(d=>d.challenger!==$('name').textContent).map(d=>new Option(d.challenger+' · '+d.id.slice(0,8),d.id))
+ if(prev&&!opts.some(o=>o.value===prev))opts.push(new Option('Дуэль закрыта · выберите другую',prev))
+ select.replaceChildren(new Option('Первый доступный', ''),...opts);select.value=prev
+ $('players').replaceChildren()
+ for(const p of data.players){
+ const row=document.createElement('div');row.className='record'
+ row.textContent=p.name+' · '+({ready:'Готов',unready:'В лобби',in_game:'В бою'}[p.status]||p.status)
+ if(p.status!=='in_game'&&p.name!==$('name').textContent&&$('ready').hidden===false){
+  const matches=data.duels.filter(d=>d.challenger===p.name&&typeof d.id==='string'&&d.id.trim())
+  for(const d of matches){
+   const join=document.createElement('button')
+   join.className='compact primary'
+   join.textContent='Вступить'+(matches.length>1?' · '+d.id.slice(0,8):'')
+   join.title='Дуэль с '+p.name+' · '+d.id
+   join.disabled=pending||!canJoin
+   join.onclick=async()=>{
+    if(!canJoin||pending)return
+    join.disabled=true
+    await send('duel',d.id)
+    await lobby()
+   }
+   row.append(join)
+  }
+ }
+ $('players').append(row)}
+ $('fresh').textContent='Обновлено '+new Date().toLocaleTimeString()
+ }catch{$('players').replaceChildren();$('fresh').textContent='Не удалось обновить лобби'}
+ finally{loadingLobby=false}
+}
+$('ranked').onclick=()=>{if(confirm('Сыграть один бой с изменением рейтинга?'))send('ranked')}
+$('host').onclick=()=>send('host')
+$('diagnose').onclick=()=>{$('transport').value='auto';$('transport').onchange();send('diagnose')}
+$('list').onclick=lobby
+refresh().then(lobby);setInterval(lobby,15000);setInterval(refresh,1100)
+</script></html>
+
+
+
